@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Cooking Smart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<header>
+    <h1 id="app-title">CookSmart</h1>
+</header>
+<body>
+    <!-- 食材追加 -->
+    <section id="ingredient-section">
+        <h2>食材管理</h2>
+        <div id="ingredient-form">
+            <input id="ingredient-name" placeholder="名前">
+            <input id="ingredient-quantity" placeholder="数量" type="number">
+            <input id="ingredient-price" placeholder="価格" type="number">
+            <button onclick="addIngredient()">追加</button>
+        </div>
+        <ul id="ingredients-list"></ul>
+    </section>
+
+    <!-- レシピ追加フォーム -->
+    <section id="recipe-section">
+        <h2>レシピ管理</h2>
+        <div id="recipe-form">
+            <input id="recipe-name" placeholder="レシピ名">
+            <button onclick="addRecipe()">追加</button>
+        </div>
+        <ul id="recipes-list"></ul>
+    </section>
+
+    <script>
+        const userId = 1;
+
+        // --- 食材 ---
+        async function loadIngredients() {
+            const res = await fetch("http://127.0.0.1:5000/ingredients");
+            const data = await res.json();
+            const ul = document.getElementById("ingredients-list");
+            ul.innerHTML = "";
+            data.forEach(i => {
+                const li = document.createElement("li");
+                li.textContent = `${i.name} x${i.quantity} (${i.price}円) `;
+                
+                // 削除ボタン
+                const delBtn = document.createElement("button");
+                delBtn.textContent = "削除";
+                delBtn.onclick = async () => {
+                    await fetch(`http://127.0.0.1:5000/ingredients/${i.id}`, { method: "DELETE" });
+                    loadIngredients();
+                };
+                li.appendChild(delBtn);
+
+                ul.appendChild(li);
+            });
+        }
+
+        async function addIngredient() {
+            const name = document.getElementById("ingredient-name").value;
+            const quantity = parseInt(document.getElementById("ingredient-quantity").value);
+            const price = parseInt(document.getElementById("ingredient-price").value);
+
+            if (!name || isNaN(quantity) || isNaN(price)) return;
+
+            await fetch("http://127.0.0.1:5000/ingredients", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ user_id: userId, name, quantity, price })
+            });
+
+            document.getElementById("ingredient-name").value = "";
+            document.getElementById("ingredient-quantity").value = "";
+            document.getElementById("ingredient-price").value = "";
+
+            loadIngredients();
+        }
+
+        // --- レシピ ---
+        async function loadRecipes() {
+            const res = await fetch("http://127.0.0.1:5000/recipes");
+            const data = await res.json();
+            const ul = document.getElementById("recipes-list");
+            ul.innerHTML = "";
+            data.forEach(r => {
+                const li = document.createElement("li");
+                li.textContent = r.name + " ";
+
+                // 削除ボタン
+                const delBtn = document.createElement("button");
+                delBtn.textContent = "削除";
+                delBtn.onclick = async () => {
+                    await fetch(`http://127.0.0.1:5000/recipes/${r.id}`, { method: "DELETE" });
+                    loadRecipes();
+                };
+                li.appendChild(delBtn);
+
+                ul.appendChild(li);
+            });
+        }
+
+        async function addRecipe() {
+            const name = document.getElementById("recipe-name").value;
+            if (!name) return;
+
+            await fetch("http://127.0.0.1:5000/recipes", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ user_id: userId, name })
+            });
+
+            document.getElementById("recipe-name").value = "";
+            loadRecipes();
+        }
+
+        // 初期ロード
+        loadIngredients();
+        loadRecipes();
+    </script>
+</body>
+</html>

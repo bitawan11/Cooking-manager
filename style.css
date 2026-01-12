@@ -1,0 +1,83 @@
+/* style.css */
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 2em;
+    color: #000000; 
+}
+/* 全体 */
+body {
+    background-color: rgba(110, 105, 105, 0.354);
+    color: rgb(0, 0, 0);
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+/* セクションの見出し */
+h2 {
+    border-bottom: 1px solid #FFFFFF;
+    padding-bottom: 5px;
+}
+
+/* フォーム */
+#ingredient-form, #recipe-form {
+    margin-bottom: 15px;
+}
+
+/* 入力欄 */
+input {
+    padding: 5px;
+    margin-right: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+/* 追加ボタン */
+#ingredient-form button,
+#recipe-form button {
+    background-color: #10df63;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* 追加ボタン ホバー時 */
+#ingredient-form button:hover,
+#recipe-form button:hover {
+    background-color: #00d58f;
+}
+
+/* リスト内の削除ボタン */
+ul li button {
+    background-color: #FF0000;
+    border: none;
+    padding: 3px 7px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: white;
+    margin-left: 10px;
+}
+
+/* 削除ボタン ホバー時 */
+ul li button:hover {
+    background-color: #cc0000;
+}
+
+/* リスト */
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+ul li {
+    padding: 5px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
